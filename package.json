@@ -1,0 +1,100 @@
+{
+  "name": "cli-runner",
+  "displayName": "CLI Runner",
+  "description": "Execute CLI commands from .cli files with a sidebar panel",
+  "version": "1.0.0",
+  "publisher": "your-publisher-name",
+  "engines": {
+    "vscode": "^1.74.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "main": "./out/extension.js",
+  "activationEvents": [
+    "onLanguage:cli",
+    "onView:cliCommands"
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "cli",
+        "aliases": [
+          "CLI Commands",
+          "cli"
+        ],
+        "extensions": [
+          ".cli"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "cli",
+        "scopeName": "source.cli",
+        "path": "./syntaxes/cli.tmLanguage.json"
+      }
+    ],
+    "views": {
+      "cli-runner": [
+        {
+          "id": "cliCommands",
+          "name": "CLI Commands"
+        }
+      ]
+    },
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "cli-runner",
+          "title": "CLI Runner",
+          "icon": "$(terminal)"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "cli-runner.runLine",
+        "title": "Executar linha atual",
+        "category": "CLI Runner"
+      },
+      {
+        "command": "cli-runner.runCommand",
+        "title": "Executar comando",
+        "category": "CLI Runner"
+      },
+      {
+        "command": "cli-runner.refreshCommands",
+        "title": "Atualizar comandos",
+        "icon": "$(refresh)"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "cli-runner.runLine",
+          "when": "resourceExtname == .cli",
+          "group": "cli-runner"
+        }
+      ],
+      "view/title": [
+        {
+          "command": "cli-runner.refreshCommands",
+          "when": "view == cliCommands",
+          "group": "navigation"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.74.0",
+    "@types/node": "16.x",
+    "typescript": "^4.9.4"
+  }
+}

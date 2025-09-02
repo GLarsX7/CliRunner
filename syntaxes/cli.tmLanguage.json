@@ -1,0 +1,68 @@
+{
+	"$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+	"name": "CLI Commands",
+	"patterns": [
+		{
+			"include": "#comments"
+		},
+		{
+			"include": "#commands"
+		}
+	],
+	"repository": {
+		"comments": {
+			"patterns": [
+				{
+					"name": "comment.line.number-sign.cli",
+					"begin": "#",
+					"end": "$",
+					"patterns": [
+						{
+							"name": "constant.character.escape.cli",
+							"match": "\\\\."
+						}
+					]
+				}
+			]
+		},
+		"commands": {
+			"patterns": [
+				{
+					"name": "string.quoted.double.cli",
+					"begin": "\"",
+					"end": "\"",
+					"patterns": [
+						{
+							"name": "constant.character.escape.cli",
+							"match": "\\\\."
+						}
+					]
+				},
+				{
+					"name": "string.quoted.single.cli",
+					"begin": "'",
+					"end": "'",
+					"patterns": [
+						{
+							"name": "constant.character.escape.cli",
+							"match": "\\\\."
+						}
+					]
+				},
+				{
+					"name": "keyword.operator.cli",
+					"match": "[|&;<>]"
+				},
+				{
+					"name": "variable.parameter.cli",
+					"match": "\\$\\w+"
+				},
+				{
+					"name": "constant.numeric.cli",
+					"match": "\\b\\d+\\b"
+				}
+			]
+		}
+	},
+	"scopeName": "source.cli"
+}

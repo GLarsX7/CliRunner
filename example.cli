@@ -1,0 +1,20 @@
+# .cli file example
+# Comments start with "#"
+
+# Base system commands
+ls -la
+pwd
+date
+
+# Git commands
+git status
+git branch
+git log --oneline -5
+
+# Node.js commands
+node --version
+npm --version
+
+# Others commands
+echo "Hello World!"
+echo "Extensão CLI Runner funcionando!"
